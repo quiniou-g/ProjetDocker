@@ -1,0 +1,24 @@
+version: '3.7'
+services:
+  gorafi:
+    image: nginx:alpine
+    restart: unless-stopped
+    tty: true
+    expose:
+      - "80"
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_webgateway"
+      - "traefik.http.routers.g1.rule=Host(`g1.localhost`)"
+      - "traefik.http.routers.g1.entrypoints=web"
+      - "traefik.http.services.g1.loadbalancer.server.port=80"
+      
+    volumes:
+      - ./indexG1.html:/usr/share/nginx/html/index.html
+    
+networks:
+  traefik:
+    external: 
+      name: traefik_webgateway
